@@ -21,9 +21,29 @@ const component = {
     '這是第二句話',
     '這是第三句話'
   ],
+
+  removeData(id){
+    this.data.splice(id, 1)
+    this.render()
+  },
+
   render() {
     const list = document.querySelector('.component ul')
-    console.log(list)
+    let content = ''
+    this.data.forEach((item, i) => {
+      content = `${content}<li>${item}
+        <button type="button"
+        class="btn"
+        data-id="${i}">刪除</button>
+      </li>`
+    })
+    list.innerHTML = content
+
+    const btns = document.querySelectorAll('.btn')
+    btns.forEach(btn => btn.addEventListener('click', (e) => {
+      // console.log(e.target.dataset.id)
+      this.removeData(e.target.dataset.id)
+    }))
   }
 }
 component.render()
