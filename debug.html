@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Debug 頁面</title>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test { padding: 10px; margin: 10px 0; border: 1px solid #ccc; }
+        .success { background-color: #d4edda; border-color: #c3e6cb; }
+        .error { background-color: #f8d7da; border-color: #f5c6cb; }
+    </style>
+</head>
+<body>
+    <h1>檔案路徑測試</h1>
+    
+    <div class="test">
+        <h3>測試 CSS 檔案</h3>
+        <p>嘗試載入：<code>/stylesheets/all.css</code></p>
+        <link rel="stylesheet" href="/stylesheets/all.css">
+        <p>如果上面有樣式，表示 CSS 載入成功</p>
+    </div>
+    
+    <div class="test">
+        <h3>測試 JS 檔案</h3>
+        <p>嘗試載入：<code>/javascripts/vendor.js</code></p>
+        <script src="/javascripts/vendor.js"></script>
+        <p>檢查瀏覽器 Console 是否有錯誤</p>
+    </div>
+    
+    <div class="test">
+        <h3>當前頁面資訊</h3>
+        <p>URL: <span id="current-url"></span></p>
+        <p>Base URL: <span id="base-url"></span></p>
+    </div>
+    
+    <script>
+        document.getElementById('current-url').textContent = window.location.href;
+        document.getElementById('base-url').textContent = window.location.origin;
+    </script>
+</body>
+</html>
+
